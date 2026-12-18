@@ -33,3 +33,5 @@ exclude:
   - docs
   - research
   - node_modules
+  - scripts
+  - .github

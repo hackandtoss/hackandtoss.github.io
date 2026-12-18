@@ -82,6 +82,8 @@ Run the local Unicode cleanup audit (`.local/` is gitignored):
 powershell -ExecutionPolicy Bypass -File .\.local\normalize-unicode.ps1
 ```
 
-## Deployment
+## Deployment & Auto-Sync
 
 Deployed automatically via GitHub Pages from the `main` branch.
+
+A scheduled GitHub Action (`.github/workflows/sync-opensource.yml`) runs `scripts/sync_opensource.py` daily (or on demand via **Run workflow**) to pull newly merged upstream pull requests into `_data/opensource.yml`, preserve any custom summaries, and trigger a Pages rebuild when changes are detected.
