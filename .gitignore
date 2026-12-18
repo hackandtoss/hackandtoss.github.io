@@ -4,6 +4,7 @@
 _site/
 .local/
 .claude/
+.agents/
 docs/
 research/
 .firecrawl/

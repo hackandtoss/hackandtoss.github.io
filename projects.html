@@ -1,29 +1,70 @@
 ---
 layout: default
-title: hackandtoss - Projects
+title: hackandtoss - Projects & Open Source
 nav: projects
 ---
 <div class="container mt-5">
-    <h1 class="display-4 text-center mb-4">Projects</h1>
-    <div class="row row-cols-1 row-cols-md-3 g-4">
-        {% for project in site.data.projects %}
-        <div class="col">
-            <div class="card h-100 shadow-lg border-0">
-                <div class="card-body">
-                    <h5 class="card-title">
-                        <i class="{{ project.icon }}"></i> {{ project.title }}
-                    </h5>
-                    <p class="card-text text-secondary">{{ project.description }}</p>
-                </div>
-                <div class="card-footer bg-transparent border-0 text-center pb-3">
-                    <a href="{{ project.url }}" 
-                       class="btn {{ project.btn_class }}"
-                       {% if project.external %}target="_blank" rel="noopener noreferrer"{% endif %}>
-                        {{ project.btn_text }}
-                    </a>
-                </div>
+    <h1 class="display-4 text-center mb-3">Projects &amp; Open Source</h1>
+    <p class="text-center text-secondary mb-5">Merged upstream contributions and personal engineering projects.</p>
+
+    <section id="open-source" class="mb-5">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+            <h2 class="h3 mb-0"><i class="fas fa-code-branch text-primary me-2" aria-hidden="true"></i>Merged Open-Source Contributions</h2>
+            <a href="https://github.com/pulls?q=is%3Apr+author%3Ahackandtoss+is%3Amerged+-user%3Ahackandtoss"
+               target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary">
+                View All on GitHub
+            </a>
+        </div>
+        <div class="card shadow-lg border-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th scope="col">Repository</th>
+                            <th scope="col">Language</th>
+                            <th scope="col">Pull Request</th>
+                            <th scope="col">Summary</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {%- for item in site.data.opensource.merged %}
+                        <tr>
+                            <td class="fw-semibold text-nowrap">{{ item.repo | escape }}</td>
+                            <td class="text-nowrap"><span class="badge bg-secondary">{{ item.language | escape }}</span></td>
+                            <td class="text-nowrap">
+                                <a href="{{ item.url | escape }}" target="_blank" rel="noopener noreferrer">#{{ item.pr }}</a>
+                            </td>
+                            <td>{{ item.summary | escape }}</td>
+                        </tr>
+                        {%- endfor %}
+                    </tbody>
+                </table>
             </div>
         </div>
-        {% endfor %}
-    </div>
+    </section>
+
+    <section id="personal-projects">
+        <h2 class="h3 mb-4"><i class="fas fa-laptop-code text-success me-2" aria-hidden="true"></i>Personal Projects</h2>
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            {%- for project in site.data.projects %}
+            <div class="col">
+                <div class="card h-100 shadow-lg border-0">
+                    <div class="card-body">
+                        <h3 class="h5 card-title">
+                            <i class="{{ project.icon | escape }}" aria-hidden="true"></i> {{ project.title | escape }}
+                        </h3>
+                        <p class="card-text text-secondary">{{ project.description | escape }}</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 text-center pb-3">
+                        <a href="{{ project.url | escape }}"
+                           class="btn {{ project.btn_class | escape }}"{% if project.external %}
+                           target="_blank" rel="noopener noreferrer"{% endif %}>
+                            {{ project.btn_text | escape }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {%- endfor %}
+        </div>
+    </section>
 </div>

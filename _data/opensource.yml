@@ -1,0 +1,63 @@
+merged:
+  - repo: "RustCrypto/crypto-bigint"
+    pr: 1419
+    url: "https://github.com/RustCrypto/crypto-bigint/pull/1419"
+    language: "Rust"
+    area: "Cryptography / no_std"
+    summary: "Bounded Karatsuba multiplication stack usage with iterative block traversal and #[inline(never)] inner helpers."
+
+  - repo: "CERT-Polska/Artemis"
+    pr: 3675
+    url: "https://github.com/CERT-Polska/Artemis/pull/3675"
+    language: "Python"
+    area: "Security Scanner"
+    summary: "Handled unknown declared and chardet-detected HTTP charsets with UTF-8 fallback while preserving raw bytes."
+
+  - repo: "kucherenko/jscpd"
+    pr: 1390
+    url: "https://github.com/kucherenko/jscpd/pull/1390"
+    language: "TypeScript"
+    area: "Static Analysis CLI"
+    summary: "Added Linux cgroup v1/v2 CPU quota detection so --workers 0 respects container CPU limits."
+
+  - repo: "kucherenko/jscpd"
+    pr: 1389
+    url: "https://github.com/kucherenko/jscpd/pull/1389"
+    language: "TypeScript"
+    area: "Static Analysis CLI"
+    summary: "Made --similarity pair selection deterministic across runs and platforms."
+
+  - repo: "import-linter/import-linter"
+    pr: 441
+    url: "https://github.com/import-linter/import-linter/pull/441"
+    language: "Python"
+    area: "Architecture Linter"
+    summary: "Validated session boolean configuration options strictly with BooleanField."
+
+  - repo: "holoviz/param"
+    pr: 1296
+    url: "https://github.com/holoviz/param/pull/1296"
+    language: "Python"
+    area: "Scientific Python"
+    summary: "Fixed Selector membership matching for NumPy arrays and objects whose equality has no scalar truth value."
+
+  - repo: "neilotoole/sq"
+    pr: 1927
+    url: "https://github.com/neilotoole/sq/pull/1927"
+    language: "Go"
+    area: "Data CLI"
+    summary: "Prevented --readonly checks against a configured source when input is piped over stdin."
+
+  - repo: "neilotoole/sq"
+    pr: 1924
+    url: "https://github.com/neilotoole/sq/pull/1924"
+    language: "Go"
+    area: "Data CLI"
+    summary: "Fixed no-tx DBWriter test timeouts on fsync-bound disks with fail-fast record delivery."
+
+  - repo: "neilotoole/sq"
+    pr: 1911
+    url: "https://github.com/neilotoole/sq/pull/1911"
+    language: "Go"
+    area: "Data CLI"
+    summary: "Checked parent context cancellation after RoundTrip in httpz.OptRequestTimeout."

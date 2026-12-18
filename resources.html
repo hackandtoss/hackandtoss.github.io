@@ -4,28 +4,25 @@ title: hackandtoss - Resources
 nav: resources
 ---
 <div class="container mt-5">
-    <h1 class="display-1 text-center mb-4">Resources</h1>
+    <h1 class="display-4 text-center mb-4">Resources</h1>
 
     <div class="row g-4">
-        {% for item in site.data.resources %}
+        {%- for item in site.data.resources %}
         <div class="col-md-6">
             <div class="card h-100 border-0 shadow-sm">
-                <div class="card-header bg-dark text-white fw-bold">{{ item.category }}</div>
+                <div class="card-header bg-dark text-white fw-bold">{{ item.category | escape }}</div>
                 <div class="card-body d-flex flex-column">
-                    <p class="text-secondary">{{ item.description }}</p>
+                    <p class="text-secondary">{{ item.description | escape }}</p>
                     <ul class="list-group mt-auto">
-                        {% for link in item.links %}
+                        {%- for link in item.links %}
                         <li class="list-group-item">
-                            <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" class="fw-semibold text-decoration-none">
-                                {{ link.name }}
-                            </a> 
-                            {% if link.text and link.text != "" %} - {{ link.text }}{% endif %}
+                            <a href="{{ link.url | escape }}" target="_blank" rel="noopener noreferrer" class="fw-semibold text-decoration-none">{{ link.name | escape }}</a>{% if link.text and link.text != "" %} - {{ link.text | escape }}{% endif %}
                         </li>
-                        {% endfor %}
+                        {%- endfor %}
                     </ul>
                 </div>
             </div>
         </div>
-        {% endfor %}
+        {%- endfor %}
     </div>
 </div>

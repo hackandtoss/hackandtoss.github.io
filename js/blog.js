@@ -56,7 +56,7 @@
             if (heading.tagName === 'H3') li.style.paddingLeft = '1rem';
 
             var a = document.createElement('a');
-            a.href = '#' + id;
+            a.href = `#${id}`;
             a.textContent = heading.textContent;
             li.appendChild(a);
             tocList.appendChild(li);

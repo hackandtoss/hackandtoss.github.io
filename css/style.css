@@ -14,6 +14,11 @@ body {
     --bs-btn-active-color: #fff;
 }
 
+/* Navbar Customization */
+.navbar {
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
 /* Dark Mode Overrides */
 .dark-mode {
     background-color: #353b42;
@@ -50,7 +55,8 @@ body {
     border-color: #495057;
 }
 
-.dark-mode .text-muted {
+.dark-mode .text-muted,
+.dark-mode .text-secondary {
     color: #c3ccd5 !important;
 }
 
@@ -70,17 +76,12 @@ body {
 .blinking-cursor {
     font-weight: bold;
     animation: blink 1s step-start infinite;
-  }
-  
-  @keyframes blink {
-    50% {
-      opacity: 0;
-    }
-  }
+}
 
-/* Navbar Customization */
-.navbar {
-    transition: background-color 0.3s ease, border-color 0.3s ease;
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
 }
 
 .theme-toggle {
@@ -113,7 +114,7 @@ body {
     right: 0;
     bottom: 0;
     background-color: #e0e0e0;
-    transition: .4s;
+    transition: 0.4s;
     border-radius: 34px;
     display: flex;
     align-items: center;
@@ -121,7 +122,7 @@ body {
     padding: 0 8px;
 }
 
-.slider:before {
+.slider::before {
     position: absolute;
     content: "";
     height: 24px;
@@ -135,7 +136,7 @@ body {
     z-index: 2;
 }
 
-.slider-icon {
+.theme-icon {
     font-size: 14px;
     z-index: 1;
     transition: opacity 0.3s ease;
@@ -155,7 +156,7 @@ input:checked + .slider {
     background-color: #424242;
 }
 
-input:checked + .slider:before {
+input:checked + .slider::before {
     transform: translateX(32px);
     background-color: #212529;
 }
@@ -174,17 +175,24 @@ input:checked + .slider .fa-moon {
     font-weight: bold;
 }
 
-th.lap-count, td.lap-count {
-      width: 10%;
-      text-align: center;
+th.lap-count,
+td.lap-count {
+    width: 10%;
+    text-align: center;
 }
-th.time-between,td.time-between {
+
+th.time-between,
+td.time-between {
     width: 30%;
 }
-th.bubbles, td.bubbles {
+
+th.bubbles,
+td.bubbles {
     width: 30%;
 }
-th.strength, td.strength {
+
+th.strength,
+td.strength {
     width: 30%;
 }
 
@@ -194,11 +202,11 @@ th.strength, td.strength {
         order: 1;
         margin-right: 0.5rem;
     }
-    
+
     .navbar-toggler {
         order: 2;
     }
-    
+
     .navbar-collapse {
         margin-top: 1rem;
     }

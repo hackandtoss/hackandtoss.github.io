@@ -6,68 +6,68 @@ page_script: /js/blog.js
 ---
 <div class="container mt-5">
   <h1 class="display-4 text-center mb-2">
-    <i class="fas fa-pencil-alt"></i> Blog
+    <i class="fas fa-pencil-alt" aria-hidden="true"></i> Blog
   </h1>
   <p class="text-center text-secondary mb-4">Technical write-ups, CTF walkthroughs, cybersecurity notes, and research.</p>
 
   <div class="d-flex flex-wrap gap-2 justify-content-center mb-4">
-    <button class="btn btn-secondary rounded-pill active" data-filter="all">
-      <i class="fas fa-border-all"></i> All
+    <button type="button" class="btn btn-secondary rounded-pill active" data-filter="all">
+      <i class="fas fa-border-all" aria-hidden="true"></i> All
     </button>
-    <button class="btn btn-outline-danger rounded-pill" data-filter="ctf">
-      <i class="fas fa-flag"></i> CTF
+    <button type="button" class="btn btn-outline-danger rounded-pill" data-filter="ctf">
+      <i class="fas fa-flag" aria-hidden="true"></i> CTF
     </button>
-    <button class="btn btn-outline-primary rounded-pill" data-filter="tutorial">
-      <i class="fas fa-graduation-cap"></i> Tutorial
+    <button type="button" class="btn btn-outline-primary rounded-pill" data-filter="tutorial">
+      <i class="fas fa-graduation-cap" aria-hidden="true"></i> Tutorial
     </button>
-    <button class="btn btn-outline-secondary rounded-pill" data-filter="notes">
-      <i class="fas fa-sticky-note"></i> Notes
+    <button type="button" class="btn btn-outline-secondary rounded-pill" data-filter="notes">
+      <i class="fas fa-sticky-note" aria-hidden="true"></i> Notes
     </button>
-    <button class="btn btn-outline-info rounded-pill" data-filter="research">
-      <i class="fas fa-flask"></i> Research
+    <button type="button" class="btn btn-outline-info rounded-pill" data-filter="research">
+      <i class="fas fa-flask" aria-hidden="true"></i> Research
     </button>
   </div>
 
-  {% assign sorted_posts = site.blog | sort: 'date' | reverse %}
-  {% if sorted_posts.size == 0 %}
+  {%- assign sorted_posts = site.blog | sort: 'date' | reverse -%}
+  {%- if sorted_posts.size == 0 %}
   <p class="text-center text-secondary mt-5">No posts yet. Check back soon!</p>
-  {% else %}
+  {%- else %}
   <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="blog-cards">
-    {% for post in sorted_posts %}
-    {% if post.category == 'ctf' %}
-      {% assign btn_class = 'btn-danger' %}
-    {% elsif post.category == 'tutorial' %}
-      {% assign btn_class = 'btn-primary' %}
-    {% elsif post.category == 'research' %}
-      {% assign btn_class = 'btn-info' %}
-    {% else %}
-      {% assign btn_class = 'btn-secondary' %}
-    {% endif %}
-    <div class="col blog-card" data-category="{{ post.category }}">
+    {%- for post in sorted_posts -%}
+    {%- if post.category == 'ctf' -%}
+      {%- assign btn_class = 'btn-danger' -%}
+    {%- elsif post.category == 'tutorial' -%}
+      {%- assign btn_class = 'btn-primary' -%}
+    {%- elsif post.category == 'research' -%}
+      {%- assign btn_class = 'btn-info' -%}
+    {%- else -%}
+      {%- assign btn_class = 'btn-secondary' -%}
+    {%- endif %}
+    <div class="col blog-card" data-category="{{ post.category | escape }}">
       <div class="card h-100 shadow-lg border-0">
         <div class="card-body">
-          <h5 class="card-title">{{ post.title }}</h5>
+          <h2 class="h5 card-title">{{ post.title | escape }}</h2>
           <p class="text-secondary small mb-2">
-            <i class="fas fa-calendar-alt"></i> {{ post.date | date: "%b %d, %Y" }}
+            <i class="fas fa-calendar-alt" aria-hidden="true"></i> {{ post.date | date: "%b %d, %Y" }}
           </p>
           <p class="card-text">
-            {% if post.excerpt %}{{ post.excerpt }}{% else %}{{ post.content | strip_html | truncatewords: 40 }}{% endif %}
+            {%- if post.excerpt -%}{{ post.excerpt | escape }}{%- else -%}{{ post.content | strip_html | truncatewords: 40 | escape }}{%- endif -%}
           </p>
-          {% if post.tags.size > 0 %}
+          {%- if post.tags.size > 0 %}
           <p class="mb-0">
-            <i class="fas fa-tag"></i>
-            {% for tag in post.tags %}
-            <span class="badge rounded-pill bg-secondary">{{ tag }}</span>
-            {% endfor %}
+            <i class="fas fa-tag" aria-hidden="true"></i>
+            {%- for tag in post.tags %}
+            <span class="badge rounded-pill bg-secondary">{{ tag | escape }}</span>
+            {%- endfor %}
           </p>
-          {% endif %}
+          {%- endif %}
         </div>
         <div class="card-footer bg-transparent border-0 text-center pb-3">
           <a href="{{ post.url | relative_url }}" class="btn {{ btn_class }}">Read Post</a>
         </div>
       </div>
     </div>
-    {% endfor %}
+    {%- endfor %}
   </div>
-  {% endif %}
+  {%- endif %}
 </div>

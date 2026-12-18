@@ -1,20 +1,21 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
+<nav class="navbar navbar-expand-lg navbar-light bg-light" aria-label="Primary navigation">
     <div class="container-fluid">
         <a class="navbar-brand me-auto" href="{{ '/' | relative_url }}"><span class="text-danger">hackandtoss</span>@<span
                 class="text-success">root~$ </span><span class="blinking-cursor">_</span></a>
 
         <div class="theme-toggle">
             <label class="switch">
-                <input type="checkbox" id="modeToggle">
+                <input type="checkbox" id="modeToggle" aria-label="Toggle dark mode">
                 <span class="slider">
-                    <i class="fas fa-sun theme-icon sun-icon"></i>
-                    <i class="fas fa-moon theme-icon moon-icon"></i>
+                    <i class="fas fa-sun theme-icon sun-icon" aria-hidden="true"></i>
+                    <i class="fas fa-moon theme-icon moon-icon" aria-hidden="true"></i>
                 </span>
             </label>
             <span id="modeText">Enable Dark Mode</span>
         </div>
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
 

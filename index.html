@@ -4,52 +4,72 @@ title: hackandtoss - Portfolio
 ---
 <div class="container mt-5 text-center">
     <h1 class="display-1 text-danger">hackandtoss</h1>
-    <p class="dynamic-text display-4">I am a <span id="changing-text"></span></p>
+    <p class="dynamic-text display-4">I am a <span id="changing-text">Open-Source Contributor</span></p>
+    <p class="lead text-secondary mt-3">
+        Systems &amp; security engineer contributing to open-source projects across Rust, Go, Python, and TypeScript.
+    </p>
 </div>
 
 <div class="container mt-5">
     <div class="row row-cols-1 row-cols-md-2 g-4">
         <div class="col">
             <div class="card shadow-lg h-100">
-                <div class="card-body text-center">
-                    <i class="fas fa-code fa-3x text-primary"></i>
-                    <h3 class="card-title mt-3">Projects</h3>
-                    <p class="card-text">Explore my cybersecurity, data science, and software projects.</p>
-                    <a href="projects.html" class="btn btn-primary">View Projects</a>
+                <div class="card-body text-center d-flex flex-column">
+                    <i class="fas fa-code fa-3x text-primary" aria-hidden="true"></i>
+                    <h2 class="h3 card-title mt-3">Projects &amp; Open Source</h2>
+                    <p class="card-text">Explore merged upstream PRs across cryptography, security scanners, and developer tools alongside personal builds.</p>
+                    <a href="projects.html" class="btn btn-primary mt-auto align-self-center">View Projects</a>
                 </div>
             </div>
         </div>
 
         <div class="col">
             <div class="card shadow-lg h-100">
-                <div class="card-body text-center">
-                    <i class="fas fa-book fa-3x text-success"></i>
-                    <h3 class="card-title mt-3">Resources</h3>
-                    <p class="card-text">Curated tools, links, and guides for IT & Cybersecurity.</p>
-                    <a href="resources.html" class="btn btn-success">View Resources</a>
+                <div class="card-body text-center d-flex flex-column">
+                    <i class="fas fa-book fa-3x text-success" aria-hidden="true"></i>
+                    <h2 class="h3 card-title mt-3">Resources</h2>
+                    <p class="card-text">Curated tools, links, and guides for IT &amp; Cybersecurity.</p>
+                    <a href="resources.html" class="btn btn-success mt-auto align-self-center">View Resources</a>
                 </div>
             </div>
         </div>
 
         <div class="col">
             <div class="card shadow-lg h-100">
-                <div class="card-body text-center">
-                    <i class="fas fa-file-alt fa-3x text-danger"></i>
-                    <h3 class="card-title mt-3">Resume</h3>
-                    <p class="card-text">Check out my resume and professional experience.</p>
-                    <a href="resume.html" class="btn btn-danger">View Resume</a>
+                <div class="card-body text-center d-flex flex-column">
+                    <i class="fas fa-file-alt fa-3x text-danger" aria-hidden="true"></i>
+                    <h2 class="h3 card-title mt-3">Resume</h2>
+                    <p class="card-text">Check out my resume, certifications, and technical experience.</p>
+                    <a href="resume.html" class="btn btn-danger mt-auto align-self-center">View Resume</a>
                 </div>
             </div>
         </div>
 
         <div class="col">
             <div class="card shadow-lg h-100">
-                <div class="card-body text-center">
-                    <i class="fas fa-pen fa-3x text-warning"></i>
-                    <h3 class="card-title mt-3">Blog</h3>
-                    <p class="card-text">Technical write-ups and cybersecurity insights.</p>
-                    <a href="blog.html" class="btn btn-warning">Read Blog</a>
+                <div class="card-body text-center d-flex flex-column">
+                    <i class="fas fa-pen fa-3x text-warning" aria-hidden="true"></i>
+                    <h2 class="h3 card-title mt-3">Blog</h2>
+                    <p class="card-text">Technical write-ups, AI security research, and cybersecurity notes.</p>
+                    <a href="blog.html" class="btn btn-warning mt-auto align-self-center">Read Blog</a>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0">
+        <div class="card-body p-4 text-center">
+            <h2 class="h4 mb-2"><i class="fas fa-code-branch text-primary me-2" aria-hidden="true"></i>Recent Merged Open-Source Work</h2>
+            <p class="text-secondary mb-3">
+                {{ site.data.opensource.merged.size }} merged pull requests across <code>RustCrypto/crypto-bigint</code>, <code>CERT-Polska/Artemis</code>, <code>kucherenko/jscpd</code>, <code>import-linter</code>, <code>holoviz/param</code>, and <code>neilotoole/sq</code>.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+                <a href="projects.html#open-source" class="btn btn-outline-primary">Browse Contributions</a>
+                <a href="https://github.com/hackandtoss" target="_blank" rel="noopener noreferrer" class="btn btn-dark theme-invert-btn">
+                    <i class="fab fa-github me-1" aria-hidden="true"></i>GitHub Profile
+                </a>
             </div>
         </div>
     </div>

@@ -1,4 +1,4 @@
-$(document).ready(function () {
+$(document).ready(() => {
     const modeText = $("#modeText");
     const body = $("body");
     const navbar = $(".navbar");
@@ -28,7 +28,6 @@ $(document).ready(function () {
         tables.addClass("table-dark");
         $(".sun-icon").css("opacity", "0");
         $(".moon-icon").css("opacity", "1");
-        $(".slider:before").css("transform", "translateX(32px)");
         modeText.text("Enable Light Mode");
         localStorage.setItem("theme", "dark");
     }
@@ -41,18 +40,25 @@ $(document).ready(function () {
         tables.removeClass("table-dark");
         $(".sun-icon").css("opacity", "1");
         $(".moon-icon").css("opacity", "0");
-        $(".slider:before").css("transform", "translateX(0)");
         modeText.text("Enable Dark Mode");
         localStorage.setItem("theme", "light");
     }
 
-    const roles = ["Cybersecurity Enthusiast", "Software Developer", "Data Scientist", "Bug Bounty Hunter"];
-    let index = 0;
-    function changeText() {
-        $('#changing-text').fadeOut(400, function () {
-            $(this).text(roles[index]).fadeIn(400);
-        });
-        index = (index + 1) % roles.length;
+    const changingText = $("#changing-text");
+    if (changingText.length) {
+        const roles = [
+            "Open-Source Contributor",
+            "Cybersecurity Engineer",
+            "Systems Developer",
+            "Security Researcher"
+        ];
+        let index = 1;
+        changingText.text(roles[0]);
+        setInterval(() => {
+            changingText.fadeOut(400, function () {
+                $(this).text(roles[index]).fadeIn(400);
+            });
+            index = (index + 1) % roles.length;
+        }, 2500);
     }
-    setInterval(changeText, 2000);
 });
