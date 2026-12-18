@@ -47,10 +47,10 @@ $(document).ready(() => {
     const changingText = $("#changing-text");
     if (changingText.length) {
         const roles = [
-            "Open-Source Contributor",
-            "Cybersecurity Engineer",
-            "Systems Developer",
-            "Security Researcher"
+            "an Open-Source Contributor",
+            "a Cybersecurity Engineer",
+            "a Systems Developer",
+            "a Security Researcher"
         ];
         let index = 1;
         changingText.text(roles[0]);

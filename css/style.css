@@ -25,8 +25,20 @@ body {
     color: #ffffff;
 }
 
-.dark-mode a:not(.btn) {
+.dark-mode a:not(.btn):not(.nav-link):not(.navbar-brand) {
     color: #8cc7ff;
+}
+
+.dark-mode .btn-outline-primary {
+    color: #8cc7ff;
+    border-color: #8cc7ff;
+}
+
+.dark-mode .btn-outline-primary:hover,
+.dark-mode .btn-outline-primary:focus {
+    background-color: #8cc7ff;
+    border-color: #8cc7ff;
+    color: #1e1e1e;
 }
 
 .dark-mode .navbar {
