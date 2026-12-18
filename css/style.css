@@ -7,11 +7,22 @@ body {
     color: #353b42;
 }
 
-/* btn-warning override: Bootstrap 5 defaults to black text; force white to match other buttons */
+/* btn-warning override: deeper amber so white text has strong contrast in both themes */
 .btn-warning {
     --bs-btn-color: #fff;
+    --bs-btn-bg: #c97a00;
+    --bs-btn-border-color: #c97a00;
     --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #a86400;
+    --bs-btn-hover-border-color: #9c5c00;
     --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #9c5c00;
+    --bs-btn-active-border-color: #8f5400;
+}
+
+.landing-cta-group .btn {
+    min-width: 15rem;
+    font-weight: 600;
 }
 
 /* Navbar Customization */
@@ -70,6 +81,10 @@ body {
 .dark-mode .text-muted,
 .dark-mode .text-secondary {
     color: #c3ccd5 !important;
+}
+
+.dark-mode code {
+    color: #f19066;
 }
 
 .dark-mode .theme-invert-btn {
