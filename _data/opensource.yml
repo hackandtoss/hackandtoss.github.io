@@ -1,4 +1,10 @@
 merged:
+  - repo: "CERT-Polska/Artemis"
+    pr: 3682
+    url: "https://github.com/CERT-Polska/Artemis/pull/3682"
+    language: "Python"
+    summary: "Skip links urllib can't parse in directory_index."
+
   - repo: "neilotoole/sq"
     pr: 1927
     url: "https://github.com/neilotoole/sq/pull/1927"
