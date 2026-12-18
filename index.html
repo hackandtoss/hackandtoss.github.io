@@ -59,13 +59,25 @@ title: hackandtoss - Portfolio
 </div>
 
 <div class="container mt-5">
-    <div class="card shadow-lg border-0">
-        <div class="card-body p-4 text-center">
-            <h2 class="h4 mb-2"><i class="fas fa-code-branch text-primary me-2" aria-hidden="true"></i>Recent Merged Open-Source Work</h2>
-            <p class="text-secondary mb-4">
-                {{ site.data.opensource.merged.size }} merged pull requests across <code>RustCrypto/crypto-bigint</code>, <code>CERT-Polska/Artemis</code>, <code>kucherenko/jscpd</code>, <code>import-linter</code>, <code>holoviz/param</code>, and <code>neilotoole/sq</code>.
+    <section class="card shadow-lg oss-spotlight-card" aria-labelledby="oss-spotlight-heading">
+        <div class="card-body p-4 p-md-5 text-center">
+            {%- assign merged_repos = site.data.opensource.merged | map: "repo" | uniq -%}
+            <span class="badge rounded-pill oss-stat-badge mb-3">
+                <i class="fas fa-code-branch me-1" aria-hidden="true"></i>
+                {{ site.data.opensource.merged.size }} Merged PRs &middot; {{ merged_repos.size }} Upstream Repos
+            </span>
+            <h2 id="oss-spotlight-heading" class="h3 mb-2">Recent Merged Open-Source Work</h2>
+            <p class="text-secondary mb-4 mx-auto oss-spotlight-lead">
+                Systems reliability, cryptography, static analysis, and security fixes merged upstream across Rust, Go, Python, and TypeScript.
             </p>
-            <div class="d-flex flex-wrap justify-content-center gap-3 landing-cta-group">
+            <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+                {%- for repo_name in merged_repos -%}
+                <a href="https://github.com/{{ repo_name | escape }}" target="_blank" rel="noopener noreferrer" class="oss-repo-chip">
+                    <i class="fab fa-github me-1" aria-hidden="true"></i>{{ repo_name | escape }}
+                </a>
+                {%- endfor %}
+            </div>
+            <div class="d-flex flex-wrap justify-content-center gap-3 landing-cta-group pt-1">
                 <a href="projects.html#open-source" class="btn btn-primary px-4">
                     <i class="fas fa-code-branch me-2" aria-hidden="true"></i>Browse Contributions
                 </a>
@@ -74,5 +86,5 @@ title: hackandtoss - Portfolio
                 </a>
             </div>
         </div>
-    </div>
+    </section>
 </div>
