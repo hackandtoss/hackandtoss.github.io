@@ -1,4 +1,10 @@
 merged:
+  - repo: "sqlfluff/sqlfluff"
+    pr: 9503
+    url: "https://github.com/sqlfluff/sqlfluff/pull/9503"
+    language: "Python"
+    summary: "MySQL: support [NOT] ENFORCED on column CHECK constraints."
+
   - repo: "CERT-Polska/Artemis"
     pr: 3682
     url: "https://github.com/CERT-Polska/Artemis/pull/3682"
