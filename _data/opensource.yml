@@ -1,4 +1,10 @@
 merged:
+  - repo: "oxigraph/oxigraph"
+    pr: 2115
+    url: "https://github.com/oxigraph/oxigraph/pull/2115"
+    language: "Rust"
+    summary: "spareval: support duration + date/time addition in either order."
+
   - repo: "sqlfluff/sqlfluff"
     pr: 9503
     url: "https://github.com/sqlfluff/sqlfluff/pull/9503"
