@@ -1,4 +1,16 @@
 merged:
+  - repo: "neilotoole/sq"
+    pr: 1916
+    url: "https://github.com/neilotoole/sq/pull/1916"
+    language: "Go"
+    summary: "Add driver.csv.text-columns to ingest CSV columns as text."
+
+  - repo: "neilotoole/sq"
+    pr: 1917
+    url: "https://github.com/neilotoole/sq/pull/1917"
+    language: "Go"
+    summary: "Write a lone carriage return in Markdown output as &#13;."
+
   - repo: "oxigraph/oxigraph"
     pr: 2115
     url: "https://github.com/oxigraph/oxigraph/pull/2115"
