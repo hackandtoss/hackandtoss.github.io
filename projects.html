@@ -134,6 +134,27 @@ nav: projects
                         <p class="small text-secondary">Missing NVD severity is not low severity. CISA deadlines are not automatically your organization's deadlines. No system scanning or exposure determination is performed.</p>
                         <a class="btn btn-outline-primary me-2 mb-2" href="https://apify.com/hackandtoss/cisa-kev-nvd-triage-mcp" target="_blank" rel="noopener noreferrer">Open CISA Remediation Actor</a>
                         <a class="btn btn-outline-secondary mb-2" href="https://apify.com/hackandtoss/cisa-kev-nvd-triage-mcp/examples/latest-10-cisa-kevs-with-nvd-severity" target="_blank" rel="noopener noreferrer">Ten-entry example</a>
+                        <hr class="my-4">
+                        <div id="cisa-change-only-kit">
+                            <h4 class="h6">From three records to a change-only patch review</h4>
+                            <p>Here's a frozen example from a successful Dec 24, 2026 run (build 0.1.4). These aren't live advisories. Join by CVE ID against your own authorized inventory; a product name or score alone doesn't establish exposure.</p>
+                            <div class="table-responsive">
+                                <table class="table table-sm align-middle mb-3">
+                                    <thead><tr><th scope="col">CVE</th><th scope="col">Vendor / product</th><th scope="col">CVSS</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156442">CVE-2026-156442</a></td><td>Quantum / CatDV</td><td>8.1 HIGH (v3.1)</td></tr>
+                                        <tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156441">CVE-2026-156441</a></td><td>Quantum / CatDV</td><td>9.1 CRITICAL (v3.1)</td></tr>
+                                        <tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144980">CVE-2026-144980</a></td><td>Six Apart / Movable Type</td><td>8.7 HIGH (v4.0)</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p class="small text-secondary">All three were added to the <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV catalog</a> on Dec 23 with a listed due date of Dec 26; ransomware-use status was unknown. These dates are frozen observations, not current advice or a universal SLA. NVD provides attributed severity; unknown ransomware use does not mean no use.</p>
+                            <p><strong>Decision:</strong> A fictional authorized inventory matches only CVE-2026-156441. That creates one review for the applicable owner to verify affected versions and vendor mitigations, not three generic tickets.</p>
+                            <p><strong>Repeat-run demo:</strong> The downloadable kit replays two synthetic days. Day two queues two new or materially changed matches; an identical replay queues none. Missing NVD data preserves the last known score without treating it as current. A CVE omitted from a limited export is not assumed fixed; incomplete or failed exports cannot advance the checkpoint.</p>
+                            <p class="mb-2"><strong>Try locally:</strong> Extract the kit, then run <code>python demo.py</code> (Python 3.10+, standard library only). It uses existing data and fictional inventory, with zero network calls, scanning or paid Actor runs. Eleven end-to-end CLI tests passed. Keep your real inventory and state private.</p>
+                            <a class="btn btn-primary mb-2" href="/downloads/kev-change-review-kit.zip" download>Download the free patch-review kit (16 KB)</a>
+                            <p class="small text-secondary mb-0">At $0.004/result plus $0.00005/start, three fresh results would incur $0.01205 in illustrative event charges, before any other charges. See the Store listing for current pricing.</p>
+                        </div>
                     </div>
                 </div>
             </article>
