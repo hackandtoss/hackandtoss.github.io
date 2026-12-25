@@ -65,6 +65,78 @@ nav: projects
                 </div>
             </div>
             {%- endfor %}
+            <div class="col">
+                <div class="card h-100 shadow-lg border-0">
+                    <div class="card-body">
+                        <h3 class="h5 card-title"><i class="fas fa-stream" aria-hidden="true"></i> Regulatory &amp; Security Data</h3>
+                        <p class="card-text text-secondary">Three small, structured public-data workflows for recall triage, regulatory change monitoring, and defensive patch review. Includes copy-ready Apify and MCP examples.</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 text-center pb-3">
+                        <a href="#regulatory-security-data" class="btn btn-primary">View data workflows</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="regulatory-security-data" class="mt-5" aria-labelledby="data-workflow-heading">
+        <h2 id="data-workflow-heading" class="h3 mb-3"><i class="fas fa-stream text-primary me-2" aria-hidden="true"></i>Regulatory &amp; Security Data Workflows</h2>
+        <p class="text-secondary">Independent tools built by hackandtoss. Use these small examples to inspect structured results before integrating them with your existing compliance or SOC processes. Each Actor can be run directly in Apify or selected through Apify MCP. Check each Store listing for current pricing. These tools do not replace official notices, professional review, or your asset inventory.</p>
+        <div class="row row-cols-1 g-4">
+            <article id="fda-recall-workflow" class="col">
+                <div class="card h-100 shadow-lg border-0">
+                    <div class="card-body">
+                        <h3 class="h5 card-title">1. Build an FDA recall triage inbox</h3>
+                        <p>Start with recent Class I food-enforcement records. Review urgency, hazard tags, recall details, and reported distribution. Compare affected products against your own purchasing and vendor records before escalating to quality assurance.</p>
+                        <p class="small text-secondary mb-1">Actor input (JSON)</p>
+                        <pre class="border rounded p-3 overflow-auto mb-3"><code>{
+  "category": "food",
+  "searchQuery": "classification:\"Class I\"",
+  "maxItems": 3,
+  "enableJevEnrichment": false
+}</code></pre>
+                        <p><strong>MCP prompt:</strong> Run the FDA recall classifier with the input above. Summarize each firm's recall reason, urgency tier, hazard tags, and identifier; flag missing recall numbers for review. Distinguish a valid empty result from a failed or incomplete run.</p>
+                        <p class="small text-secondary">Reports may lag recall announcements; scores are screening aids rather than official FDA classifications.</p>
+                        <a class="btn btn-outline-primary me-2 mb-2" href="https://apify.com/hackandtoss/fda-recall-signal-classifier" target="_blank" rel="noopener noreferrer">Open FDA Actor</a>
+                        <a class="btn btn-outline-secondary mb-2" href="https://apify.com/hackandtoss/fda-recall-signal-classifier/examples/fda-food-recall-quick-one-record-trial" target="_blank" rel="noopener noreferrer">One-record trial</a>
+                    </div>
+                </div>
+            </article>
+            <article id="federal-register-workflow" class="col">
+                <div class="card h-100 shadow-lg border-0">
+                    <div class="card-body">
+                        <h3 class="h5 card-title">2. Track final rules in a compliance watchlist</h3>
+                        <p>Review the newest final rules in the default rolling publication window. Route documents by agency, check effective dates when provided, and retain the official link for a compliance owner's review.</p>
+                        <p class="small text-secondary mb-1">Actor input (JSON)</p>
+                        <pre class="border rounded p-3 overflow-auto mb-3"><code>{
+  "documentType": "RULE",
+  "maxItems": 3
+}</code></pre>
+                        <p><strong>MCP prompt:</strong> Run the Federal Register tracker with this input. Return document number, official URL, agency, title, publication date, and effective date if available. Deduplicate overlapping runs by document number. Flag missing dates rather than inventing them.</p>
+                        <p class="small text-secondary">By default, searches from seven days before the run through the run date; verify obligations and applicability against the official publication.</p>
+                        <a class="btn btn-outline-primary me-2 mb-2" href="https://apify.com/hackandtoss/federal-register-regulatory-signals" target="_blank" rel="noopener noreferrer">Open Federal Register Actor</a>
+                        <a class="btn btn-outline-secondary mb-2" href="https://apify.com/hackandtoss/federal-register-regulatory-signals/examples/latest-10-federal-final-rules" target="_blank" rel="noopener noreferrer">Ten-rule example</a>
+                    </div>
+                </div>
+            </article>
+            <article id="cisa-remediation-workflow" class="col">
+                <div class="card h-100 shadow-lg border-0">
+                    <div class="card-body">
+                        <h3 class="h5 card-title">3. Prepare a defensive patch-priority queue</h3>
+                        <p>Start with CISA's Known Exploited Vulnerabilities (KEV) catalog and optional NVD severity metadata rather than CVSS alone. Match entries against your authorized asset inventory before assigning remediation.</p>
+                        <p class="small text-secondary mb-1">Actor input (JSON)</p>
+                        <pre class="border rounded p-3 overflow-auto mb-3"><code>{
+  "daysBack": 90,
+  "maxItems": 3,
+  "includeNvd": true
+}</code></pre>
+                        <p><strong>MCP prompt:</strong> Run the CISA KEV + NVD remediation Actor with this input. Return the CVE ID, vendor/product, due date, CISA required action, and NVD status/severity where available. Group by due status, retain distinct CVE IDs, and leave applicability to the inventory review.</p>
+                        <p class="small text-secondary">Missing NVD severity is not low severity. CISA deadlines are not automatically your organization's deadlines. No system scanning or exposure determination is performed.</p>
+                        <a class="btn btn-outline-primary me-2 mb-2" href="https://apify.com/hackandtoss/cisa-kev-nvd-triage-mcp" target="_blank" rel="noopener noreferrer">Open CISA Remediation Actor</a>
+                        <a class="btn btn-outline-secondary mb-2" href="https://apify.com/hackandtoss/cisa-kev-nvd-triage-mcp/examples/latest-10-cisa-kevs-with-nvd-severity" target="_blank" rel="noopener noreferrer">Ten-entry example</a>
+                    </div>
+                </div>
+            </article>
         </div>
     </section>
 </div>
