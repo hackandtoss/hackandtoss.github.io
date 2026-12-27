@@ -1,4 +1,10 @@
 merged:
+  - repo: "CERT-Polska/Artemis"
+    pr: 3683
+    url: "https://github.com/CERT-Polska/Artemis/pull/3683"
+    language: "Python"
+    summary: "Reject tags with path separators when adding targets."
+
   - repo: "neilotoole/sq"
     pr: 1916
     url: "https://github.com/neilotoole/sq/pull/1916"
